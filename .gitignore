@@ -1,0 +1,17 @@
+# Maven generated files
+target/
+
+# Test reports and results
+allure-results/
+allure-report/
+test-output/
+
+# Java generated files
+*.class
+
+# Log files
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
