@@ -4,7 +4,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
-import com.ToolShopHybridFramework.base.Keyword;
+import com.ToolShopHybridFramework.base.DriverManager;
+
 
 public class HomePage {
 	
@@ -21,7 +22,7 @@ public class HomePage {
 	
 	public HomePage()
 	{
-		PageFactory.initElements(Keyword.driver,this);
+		PageFactory.initElements(DriverManager.getDriver(),this);
 	}
 
 }

@@ -1,13 +1,16 @@
 package com.ToolShopHybridFramework.pages;
 
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.testng.Assert;
 
+import com.ToolShopHybridFramework.base.DriverManager;
 import com.ToolShopHybridFramework.base.Keyword;
 import com.ToolShopHybridFramework.utils.WaitFor;
 
@@ -15,7 +18,7 @@ public class HandToolProductPurchasePage {
 	
 	 public HandToolProductPurchasePage() 
 	 {
-	        PageFactory.initElements(Keyword.driver, this);
+	        PageFactory.initElements(DriverManager.getDriver(), this);
 	 }
 
 	 public static String generatedInvoiceNumber;
@@ -57,9 +60,21 @@ public class HandToolProductPurchasePage {
 	@FindBy(xpath = "//button[text()=' Confirm ']")
 	WebElement confirmBtn;
 	
+	@FindBy(css = ".product-title")
+	  WebElement cartProductTitle;
+
 
 	@FindBy(id ="order-confirmation")
 	WebElement ThanksConfirmatuonMSG;
+	
+	 @FindBy(css = ".card")
+	   List<WebElement> productCards;
+	 
+	  @FindBy(css ="h5.card-title")
+	   List<WebElement> productTitles;
+	  
+	  @FindBy(css = "span[data-test='out-of-stock']")
+	  List<WebElement> outOfStockLabels;
 	
 	  public void clickboltCuttersProductImg() {
 
@@ -162,4 +177,85 @@ public class HandToolProductPurchasePage {
 
 		    return generatedInvoiceNumber;
 		}
+	  
+	  
+	  public void verifyBoltCuttersDisplayedInCart() {
+
+	      WaitFor.visibilityOfElement(cartProductTitle);
+
+	      Assert.assertTrue(
+	          cartProductTitle.getText().contains("Bolt Cutters"),
+	          "Bolt Cutters is not displayed in cart"
+	      );
+	  }
+	  
+	  
+		/*
+		 * public void verifyAvailableHandToolProducts() {
+		 * 
+		 * WaitFor.waitForUrlContains("/category/hand-tools");
+		 * WaitFor.waitForElements(By.cssSelector(".card"));
+		 * 
+		 * int availableCount = 0;
+		 * 
+		 * for (WebElement card : productCards) {
+		 * 
+		 * if (!card.getText().toLowerCase().contains("out of stock")) {
+		 * availableCount++; } }
+		 * 
+		 * Assert.assertTrue( availableCount > 0,
+		 * "No available Hand Tools products found" );
+		 * 
+		 * System.out.println("Available Hand Tools products: " + availableCount); }
+		 */
+	  
+	  
+	  public void verifyAvailableHandToolProducts() {
+
+		    WaitFor.waitForUrlContains("/category/hand-tools");
+		    WaitFor.waitForElements(By.cssSelector(".card"));
+
+		    int availableCount = 0;
+
+		    for (WebElement card : productCards) {
+
+		        String productName = card.findElement(By.cssSelector("h5.card-title")).getText().trim();
+
+		        List<WebElement> outOfStockLabel =card.findElements(By.cssSelector("span[data-test='out-of-stock']"));
+
+		        if (outOfStockLabel.isEmpty()) {
+
+		            availableCount++;
+		            System.out.println("Available: " + productName);
+
+		        } else {
+
+		            System.out.println("Out of Stock: " + productName);
+		        }
+		    }
+
+		    Assert.assertTrue(availableCount > 0,"No available Hand Tools products found");
+
+		    System.out.println("Total available products: " + availableCount);
+		    
+		}
+	  
+	  public void verifyHandToolProductNames() {
+
+		    WaitFor.waitForUrlContains("/category/hand-tools");
+		    WaitFor.waitForElements(By.cssSelector("h5.card-title"));
+
+		    Assert.assertTrue(
+		        productTitles.size() > 0,
+		        "No Hand Tools product names found"
+		    );
+
+		    for (WebElement product : productTitles) {
+		        System.out.println(product.getText().trim());
+		    }
+		}
+	  
+	  
+	  
 }
+

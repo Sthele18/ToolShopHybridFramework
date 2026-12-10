@@ -21,6 +21,14 @@ public class TestData {
 		 * public static String getRandomEmail() { return
 		 * faker.internet().emailAddress(); }
 		 */
+	  
+	  public static String email;
+	  public static String password;
 
+	  public static void generateCredentials() {
+
+	        email = faker.internet().emailAddress();
+	        password = "Siddhi@1194";
+	    }
 }
  

@@ -3,7 +3,8 @@ package com.ToolShopHybridFramework.stepdefinitions;
 
 import static org.testng.Assert.assertEquals;
 
-import com.ToolShopHybridFramework.base.Keyword;
+import com.ToolShopHybridFramework.base.DriverManager;
+
 import com.ToolShopHybridFramework.pages.RegistrationPage;
 import com.ToolShopHybridFramework.utils.WaitFor;
 
@@ -156,7 +157,7 @@ public class RegistrationSteps {
     public void user_should_be_redirected_to_login_page() {
 
     	  WaitFor.waitForUrlContains("auth/login");
-        assertEquals(Keyword.driver.getCurrentUrl(),"https://practicesoftwaretesting.com/auth/login" );
+        assertEquals(DriverManager.getDriver().getCurrentUrl(),"https://practicesoftwaretesting.com/auth/login" );
     }
 
  // Invalid registration assertion
@@ -164,7 +165,7 @@ public class RegistrationSteps {
     public void user_should_not_be_redirected_to_login_page() {
 
         assertEquals(
-            Keyword.driver.getCurrentUrl(),"https://practicesoftwaretesting.com/auth/register"
+        		DriverManager.getDriver().getCurrentUrl(),"https://practicesoftwaretesting.com/auth/register"
         );
     }
     

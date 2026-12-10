@@ -19,7 +19,9 @@ import com.ToolShopHybridFramework.exceptions.NosuchLocatorException;
 
 
 public class Keyword {
-	public static RemoteWebDriver driver;
+	
+	//public static RemoteWebDriver driver;
+	//RemoteWebDriver driver;
 	
 	public void openBrowser(String browserName) {
 		if (browserName.equalsIgnoreCase("Chrome")) {
@@ -28,39 +30,49 @@ public class Keyword {
 
 		      Map<String, Object> prefs = new HashMap<>();
 
-		      // Disable address autofill and saving
-		      prefs.put("autofill.enabled", false);
-		      prefs.put("autofill.profile_enabled", false);
-
-		      // Disable payment autofill
-		      prefs.put("autofill.credit_card_enabled", false);
-
-		      // Disable password saving
-		      prefs.put("credentials_enable_service", false);
-		      prefs.put("profile.password_manager_enabled", false);
-		      prefs.put("profile.password_manager_leak_detection", false);
+	           
+				/*
+				 * prefs.put("autofill.credit_card_enabled", false);
+				 * prefs.put("credentials_enable_service", false);
+				 * prefs.put("profile.password_manager_enabled", false);
+				 * prefs.put("profile.password_manager_leak_detection", false);
+				 * 
+				 * options.addArguments("--disable-features=AutofillServerCommunication");
+				 */
 		      
-		      options.setExperimentalOption("prefs", prefs);
-		      options.addArguments("--disable-features=AutofillServerCommunication");
-
-			driver = new ChromeDriver(options);
+		      
+	            prefs.put("autofill.profile_enabled", false);
+	            prefs.put("autofill.enabled", false);
+	            options.setExperimentalOption("prefs", prefs);
+	            
+			//driver = new ChromeDriver(options);
+			DriverManager.setDriver(new ChromeDriver(options));
 			
 			
-		} else if (browserName.equalsIgnoreCase("firefox")) {
-			driver = new FirefoxDriver();
-		} else if (browserName.equalsIgnoreCase("Safari")) {
-			driver = new SafariDriver();
-		} else {
+		} else if (browserName.equalsIgnoreCase("firefox")) 
+		{
+			//driver = new FirefoxDriver();
+			DriverManager.setDriver(new FirefoxDriver());
+		} 
+		else if (browserName.equalsIgnoreCase("Safari"))
+         {
+			//driver = new SafariDriver();
+			DriverManager.setDriver(new SafariDriver());
+		} 
+		else 
+		{
 			throw new InvalidBrowserError(browserName);
 		}
 		
-		DriverManager.setDriver(driver);
+	//	DriverManager.setDriver(driver);
 	}
 	
 	
 	
 	public void closeBrowser()
 	{
+		 RemoteWebDriver driver = DriverManager.getDriver();
+		
 		//driver.close();
 		 if (driver != null) {
 		        driver.quit();
@@ -71,7 +83,8 @@ public class Keyword {
 	
 	public void openUrl(String url)
 	{
-		driver.get(url);
+		//driver.get(url);
+		 DriverManager.getDriver().get(url);
 	}
 	
 	
@@ -108,7 +121,7 @@ public class Keyword {
 		
 	 public static WebElement getElement(String locator) throws NosuchLocatorException
 	 {
-		 return driver.findElement(getBy(locator));
+		 return DriverManager.getDriver().findElement(getBy(locator));
 	 }
 	
 	public static void onclick(String locator) throws NosuchLocatorException

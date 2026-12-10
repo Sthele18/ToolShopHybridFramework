@@ -4,6 +4,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
+import com.ToolShopHybridFramework.base.DriverManager;
 import com.ToolShopHybridFramework.base.Keyword;
 import com.ToolShopHybridFramework.utils.WaitFor;
 
@@ -13,7 +14,7 @@ public class MyProfilePage {
 	
 	 public MyProfilePage() 
 	 {
-	        PageFactory.initElements(Keyword.driver, this);
+	        PageFactory.initElements(DriverManager.getDriver(), this);
 	 }
 	 
 	 

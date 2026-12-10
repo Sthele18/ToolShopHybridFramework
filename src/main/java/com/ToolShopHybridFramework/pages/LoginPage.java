@@ -22,16 +22,23 @@ public class LoginPage {
 	
 	
 
-	@FindBy(id ="email")
-	WebElement emailaddresstxtbxlogin;
+	//@FindBy(id ="email")
+	//WebElement emailaddresstxtbxlogin;
 	
+	@FindBy(css ="#email")
+	WebElement emailaddresstxtbxlogin;
 
-	@FindBy(xpath="//input[@placeholder=\"Your password\"]")
+	//@FindBy(xpath="//input[@placeholder=\"Your password\"]")
+	//WebElement passwordtxtbxlogin;
+	
+	@FindBy(css="#password")
 	WebElement passwordtxtbxlogin;
 	
+	//@FindBy(xpath="//input[@data-test=\"login-submit\"]")
+	//WebElement loginbtn;
 	
 	
-	@FindBy(xpath="//input[@data-test=\"login-submit\"]")
+	@FindBy(css = ".btnSubmit")
 	WebElement loginbtn;
 	
 	
@@ -119,5 +126,15 @@ public class LoginPage {
 
 	    WaitFor.visibilityOfElement(nullPasswordErrorMsg);
 	    return Keyword.getTextfromElement(nullPasswordErrorMsg);
+	}
+
+
+	public void login(String email, String password) {
+
+	    Keyword.enterText(emailaddresstxtbxlogin, email);
+
+	    Keyword.enterText(passwordtxtbxlogin, password);
+
+	    Keyword.onclick(loginbtn);
 	}
 }

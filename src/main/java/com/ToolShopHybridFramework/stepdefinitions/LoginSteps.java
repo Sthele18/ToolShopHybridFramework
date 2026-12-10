@@ -2,7 +2,7 @@ package com.ToolShopHybridFramework.stepdefinitions;
 
 import static org.testng.Assert.assertEquals;
 
-import com.ToolShopHybridFramework.base.Keyword;
+import com.ToolShopHybridFramework.base.DriverManager;
 import com.ToolShopHybridFramework.pages.LoginPage;
 import com.ToolShopHybridFramework.pages.RegistrationPage;
 import com.ToolShopHybridFramework.utils.WaitFor;
@@ -16,6 +16,7 @@ public class LoginSteps {
 	
 	RegistrationPage registrationPage;
 	LoginPage loginpage;
+	
 	
     @Given("User should be on login page")
 	public void user_shold_be_on_login_page()
@@ -45,7 +46,7 @@ public class LoginSteps {
     @When("User enter valid credentials")
     public void user_should_enter_valid_credentials()
     {
-    	
+    	WaitFor.waitForUrlContains("auth/login");
     	loginpage.entervalidEmailAddress();
     	loginpage.entervalidPassword();
     	 
@@ -63,7 +64,7 @@ public class LoginSteps {
     public void user_should_redirected_to_MyAccountPage()
     {
     	 WaitFor.waitForUrlContains("/account");
-    	 assertEquals(Keyword.driver.getCurrentUrl(),"https://practicesoftwaretesting.com/account");
+    	 assertEquals(DriverManager.getDriver().getCurrentUrl(),"https://practicesoftwaretesting.com/account");
     }
     
     

@@ -76,6 +76,11 @@ public class WaitFor {
 	        getWait().until(ExpectedConditions.visibilityOf(element));
 	        getWait().until(ExpectedConditions.elementToBeClickable(element));
 	    }
+	    
+	    public static void waitForElements(By locator)
+	    {
+	    	getWait().until(ExpectedConditions.presenceOfAllElementsLocatedBy(locator));
+	    }
 	
 	/*
 	 * public static WebDriverWait wait;

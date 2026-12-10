@@ -2,7 +2,7 @@
 
 package com.ToolShopHybridFramework.utils;
 
-import org.openqa.selenium.By;
+
 
 public interface Locator {
 	

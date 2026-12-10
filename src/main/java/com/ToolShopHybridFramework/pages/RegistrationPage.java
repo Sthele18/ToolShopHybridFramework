@@ -4,6 +4,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
+import com.ToolShopHybridFramework.base.DriverManager;
 import com.ToolShopHybridFramework.base.Keyword;
 import com.ToolShopHybridFramework.utils.TestData;
 import com.ToolShopHybridFramework.utils.WaitFor;
@@ -27,52 +28,100 @@ public class RegistrationPage {
 	
 	String ThanksMsg="Thanks for your order! Your invoice number is INV-2026000104.";
 	
-	@FindBy(xpath = "//a[text()='Sign in']")
+	// @FindBy(xpath = "//a[text()='Sign in']")
+	// WebElement signInLink;
+	
+	
+     @FindBy(css = "a[routerlink=\"/auth/login\"]")
 	 WebElement signInLink;
 
-	@FindBy(xpath = "//a[text()='Register your account']")
+	//@FindBy(xpath = "//a[text()='Register your account']")
+	//WebElement registerLink;
+	
+	@FindBy(css = "a[routerlink='/auth/register']")
 	WebElement registerLink;
 
-	@FindBy(id ="first_name")
+	//@FindBy(id ="first_name")
+	//WebElement firstNameTxtbx;
+	
+	@FindBy(css ="#first_name")
 	WebElement firstNameTxtbx;
-
-	@FindBy(id ="last_name")
-	WebElement lastNameTxtbx;
-
-	@FindBy(id ="dob")
-	WebElement datetxtbx;
-
-	@FindBy(id ="country")
-	WebElement countrydrp;
-
-	@FindBy(id ="postal_code")
-	WebElement postalCodetxtbx;
-
-	@FindBy(id ="house_number")
-	WebElement houseNumbertxtbx;
 	
 
-	@FindBy(id ="street")
+	//@FindBy(id ="last_name")
+	//WebElement lastNameTxtbx;
+	
+	@FindBy(css ="#last_name")
+	WebElement lastNameTxtbx;
+
+	//@FindBy(id ="dob")
+	//WebElement datetxtbx;
+	
+	@FindBy(css="#dob")
+	WebElement datetxtbx;
+
+	//@FindBy(id ="country")
+	//WebElement countrydrp;
+	
+	@FindBy(css="#country")
+	WebElement countrydrp;
+
+	//@FindBy(id ="postal_code")
+	//WebElement postalCodetxtbx;
+
+	@FindBy(css ="#postal_code")
+	WebElement postalCodetxtbx;
+	
+	//@FindBy(id ="house_number")
+	//WebElement houseNumbertxtbx;
+	
+	
+	@FindBy(css ="#house_number")
+	WebElement houseNumbertxtbx;
+
+	//@FindBy(id ="street")
+	//WebElement streettxtbx;
+	
+	@FindBy(css ="#street")
 	WebElement streettxtbx;
 
 	
-	@FindBy(id ="city")
+	//@FindBy(id ="city")
+	//WebElement  citytxtbx;
+	
+	@FindBy(css ="#city")
 	WebElement  citytxtbx;
 
-	@FindBy(id ="state")
+	//@FindBy(id ="state")
+	//WebElement stateDrp;
+	
+	@FindBy(css ="#state")
 	WebElement stateDrp;
 	
 
-	@FindBy(id ="phone")
+	//@FindBy(id ="phone")
+	//WebElement phonetxtbx;
+	
+	@FindBy(css ="#phone")
 	WebElement phonetxtbx;
 
-	@FindBy(id ="email")
+	//@FindBy(id ="email")
+	//WebElement emailtxtbx;
+	
+	@FindBy(css ="#email")
 	WebElement emailtxtbx;
+	
 
-	@FindBy(id ="password")
+	//@FindBy(id ="password")
+	//WebElement passwordtxtbx;
+	
+	@FindBy(css ="#password")
 	WebElement passwordtxtbx;
 
-	@FindBy(xpath ="//button[@type='submit']")
+	//@FindBy(xpath ="//button[@type='submit']")
+	//WebElement registrationBtn;
+	
+	@FindBy(css =".btnSubmit")
 	WebElement registrationBtn;
 	
 	@FindBy(css="div#first_name-error>div")
@@ -107,7 +156,7 @@ public class RegistrationPage {
 	
 	public RegistrationPage()
 	{
-		PageFactory.initElements(Keyword.driver,this);
+		PageFactory.initElements(DriverManager.getDriver(),this);
 	}
 	
 
@@ -198,7 +247,15 @@ public class RegistrationPage {
 		WaitFor.visibilityOfElement(emailtxtbx);
 		
 		Keyword.enterText(emailtxtbx,TestData.randomName+"Siddhi@gmail.com");
-		  //Keyword.enterText(emailtxtbx, TestData.getRandomEmail());
+		  
+	}
+	
+	public void entervalidEmailAddress3() 
+	{
+		WaitFor.visibilityOfElement(emailtxtbx);
+		
+		Keyword.enterText(emailtxtbx,TestData.randomName+"123@gmail.com");
+		
 	}
 	
 	  public void enterInvalidEmailAddress() 

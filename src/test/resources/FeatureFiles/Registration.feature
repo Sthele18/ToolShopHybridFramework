@@ -1,6 +1,8 @@
 Feature: User Registration 
 
    
+  
+  
     Scenario: Verify registration with valid details
     Given User is on registration page
     When User enters all valid mandatory registration details
